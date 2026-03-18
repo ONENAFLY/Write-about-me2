@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกความทรงจำของ ANAS 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ================= CSS VARIABLES & THEME ================= */
+        :root {
+            --primary: #64B5F6;
+            --primary-dark: #42A5F5;
+            --secondary: #81C784;
+            --bg-color: #E3F2FD;
+            --text-main: #2C3E50;
+            --white: rgba(255, 255, 255, 0.85);
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'UID Nanno', 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #BBDEFB 0%, #E3F2FD 50%, #E8F5E9 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 🎨 ธีมธรรมชาติ (ท้องฟ้า แสงแดด ทุ่งหญ้า) */
+        .sky { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -3; background: linear-gradient(to bottom, #87CEEB, #E3F2FD); }
+        .sun { position: fixed; top: -40px; right: -40px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,249,196,1) 0%, rgba(255,249,196,0) 70%); border-radius: 50%; z-index: -2; animation: glow 4s infinite alternate; }
+        .meadow { position: fixed; bottom: 0; left: 0; width: 100%; height: 25vh; background: linear-gradient(to top, #A8E6CF, transparent); z-index: -1; pointer-events: none; border-radius: 50% 50% 0 0 / 20px 20px 0 0; }
+        @keyframes glow { from { opacity: 0.8; transform: scale(1); } to { opacity: 1; transform: scale(1.05); } }
+
+        h1.site-title { font-family: 'Mali', cursive; color: #1976D2; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); margin-bottom: 10px; }
+
+        /* Glassmorphism Classes */
+        .glass-panel { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--shadow); padding: 30px; width: 90%; max-width: 600px; margin: 20px auto; text-align: center; }
+
+        button { font-family: 'Prompt', sans-serif; background: var(--primary); color: white; border: none; padding: 10px 24px; border-radius: 30px; font-size: 16px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        button.danger { background: #E57373; } button.danger:hover { background: #EF5350; }
+        button.secondary { background: var(--secondary); }
+        
+        input[type="text"], input[type="password"], textarea { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #BBDEFB; border-radius: 10px; font-family: 'Prompt', sans-serif; outline: none; background: rgba(255,255,255,0.9); }
+        input:focus, textarea:focus { border-color: var(--primary); }
+
+        /* ================= SCREENS ================= */
+        .screen { display: none; width: 100%; animation: fadeIn 0.5s ease; }
+        .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 🏠 Landing Page (3D Notebook) */
+        .notebook-3d {
+            width: 220px; height: 300px; background: #64B5F6; border-radius: 5px 20px 20px 5px;
+            box-shadow: inset 15px 0 25px rgba(0,0,0,0.15), 15px 15px 30px rgba(0,0,0,0.2);
+            position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            margin-bottom: 30px; transform: perspective(800px) rotateY(-15deg); transition: transform 0.5s ease;
+        }
+        .notebook-3d:hover { transform: perspective(800px) rotateY(-5deg); }
+        .notebook-3d::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: rgba(0,0,0,0.1); }
+        .notebook-title { font-family: 'Mali', cursive; color: white; font-size: 28px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        .notebook-subtitle { color: #E3F2FD; font-size: 14px; margin-top: 10px; }
+
+        /* ❓ Quiz */
+        .quiz-option { display: block; width: 100%; padding: 15px; margin: 10px 0; background: white; border: 2px solid var(--primary); border-radius: 10px; cursor: pointer; transition: 0.2s; font-family: 'Prompt'; font-size: 16px; }
+        .quiz-option.selected { background: var(--primary); color: white; transform: scale(1.02); }
+
+        /* 📓 Main App Interface */
+        .app-header { width: 100%; max-width: 800px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 15px 25px; background: var(--glass-bg); border-radius: 20px; backdrop-filter: blur(10px); box-shadow: var(--shadow); }
+        .nav-links span { cursor: pointer; margin-left: 15px; font-weight: 500; color: var(--primary-dark); transition: 0.2s; }
+        .nav-links span:hover { color: #1565C0; text-decoration: underline; }
+
+        .feed-container { width: 100%; max-width: 800px; margin-top: 20px; padding-bottom: 100px; }
+        .entry-card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .entry-header { display: flex; justify-content: space-between; font-size: 12px; color: #7F8C8D; margin-bottom: 10px; border-bottom: 1px dashed #eee; padding-bottom: 5px; }
+        .entry-author { font-weight: bold; color: var(--primary-dark); font-size: 16px; }
+        .entry-locked { background: #FFF9C4; padding: 15px; border-radius: 10px; text-align: center; color: #F57F17; font-weight: 500; border: 1px dashed #FBC02D; }
+        
+        .entry-content img, .entry-content canvas.saved-drawing { max-width: 100%; border-radius: 10px; margin-top: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .entry-actions { margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end; }
+
+        /* Floating Action Button (+ บันทึก) */
+        .fab { position: fixed; bottom: 30px; right: 30px; border-radius: 30px; background: var(--primary); color: white; font-size: 18px; padding: 15px 25px; border: none; box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4); cursor: pointer; z-index: 100; display: flex; align-items: center; gap: 8px; font-weight: bold; }
+        .fab:hover { transform: scale(1.05); }
+
+        /* Modal (Write Memory) */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 200; display: none; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: var(--bg-color); width: 95%; max-width: 800px; max-height: 90vh; overflow-y: auto; border-radius: 20px; padding: 25px; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        
+        /* ✏️ Drawing Tools Toolbar */
+        .toolbar { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; background: white; padding: 12px; border-radius: 10px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); align-items: center; }
+        .toolbar select, .toolbar input { padding: 8px; border-radius: 5px; border: 1px solid #ccc; font-family: 'Prompt'; }
+        canvas#drawing-board { background: white; border: 2px dashed var(--primary); border-radius: 10px; width: 100%; height: 400px; cursor: crosshair; touch-action: none; }
+    </style>
+</head>
+<body>
+
+    <div class="sky"></div>
+    <div class="sun"></div>
+    <div class="meadow"></div>
+
+    <div id="screen-landing" class="screen active">
+        <h1 class="site-title">บันทึกความทรงจำของ ANAS 💙</h1>
+        <div class="notebook-3d">
+            <div class="notebook-title">Friendship</div>
+            <div class="notebook-subtitle">เรื่องเล่าระหว่างเรา</div>
+        </div>
+        <button onclick="app.showScreen('screen-login')" style="font-size: 18px; padding: 12px 40px;">ENTER</button>
+    </div>
+
+    <div id="screen-login" class="screen">
+        <div class="glass-panel">
+            <h1 class="site-title">เข้าสู่ระบบ</h1>
+            <p style="margin-bottom: 20px; font-size: 14px;">(เพื่อความเป็นส่วนตัว กรุณากรอกชื่อผู้ใช้)</p>
+            <input type="text" id="login-username" placeholder="ชื่อผู้ใช้งานของคุณ">
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button onclick="app.login(false)" style="flex: 1; background: var(--secondary);">สร้างผู้ใช้ใหม่</button>
+                <button onclick="app.login(true)" style="flex: 1;">เข้าสู่ระบบเดิม</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-quiz" class="screen">
+        <div class="glass-panel">
+            <h2 style="color: var(--primary-dark); margin-bottom: 10px;">This or That ❓</h2>
+            <p style="font-size: 14px; margin-bottom: 20px;">ทำแบบทดสอบ 10 ข้อ ก่อนเริ่มเขียนบันทึก!</p>
+            
+            <h3 id="quiz-question" style="margin-bottom: 15px; font-size: 18px;"></h3>
+            <div id="quiz-options-container"></div>
+            
+            <button id="btn-quiz-confirm" onclick="app.confirmQuiz()" style="margin-top: 20px; width: 100%; display: none;">ยืนยันคำตอบ</button>
+            <div style="margin-top: 15px; font-size: 14px; color: #7f8c8d; font-weight: bold;">ข้อ <span id="quiz-current-num">1</span> / 10</div>
+        </div>
+    </div>
+
+    <div id="screen-main" class="screen" style="align-items: center; justify-content: flex-start;">
+        <div class="app-header">
+            <h2 class="site-title" style="font-size: 22px; margin:0;">มิตรภาพ 💙</h2>
+            <div class="nav-links">
+                <span onclick="app.renderFeed()">หน้าหลัก</span>
+                <span onclick="app.showProfile()">โปรไฟล์</span>
+                <span onclick="app.showAdminLogin()">Admin</span>
+                <span onclick="app.logout()" style="color: #E57373;">ออก</span>
+            </div>
+        </div>
+
+        <div id="feed-container" class="feed-container"></div>
+
+        <button class="fab" onclick="app.openWriteModal()" title="เพิ่มบันทึก">
+            <span style="font-size: 24px;">+</span> บันทึก
+        </button>
+    </div>
+
+    <div id="screen-profile" class="screen" style="align-items: center; justify-content: flex-start;">
+        <div class="app-header">
+            <h2 class="site-title" style="font-size: 22px; margin:0;">โปรไฟล์ของฉัน</h2>
+            <div class="nav-links">
+                <span onclick="app.showScreen('screen-main')">กลับหน้าหลัก</span>
+            </div>
+        </div>
+        <div class="glass-panel" style="margin-top: 20px;">
+            <h3 id="profile-name" style="margin-bottom: 10px; color: var(--primary-dark); font-size: 24px;"></h3>
+            <p style="font-size: 18px;">คะแนน Quiz ของคุณ: <strong id="profile-score" style="color: #F39C12;"></strong> / 10</p>
+            <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 10px;">
+                <button onclick="app.editUsername()" class="secondary">เปลี่ยนชื่อผู้ใช้</button>
+                <button onclick="app.deleteAccount()" class="danger">ลบบัญชีของฉัน</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-admin" class="screen" style="align-items: center; justify-content: flex-start;">
+        <div class="app-header">
+            <h2 class="site-title" style="font-size: 22px; margin:0; color: #8E44AD;">⚙️ ระบบ Admin</h2>
+            <div class="nav-links">
+                <span onclick="app.showScreen('screen-main')">กลับหน้าหลัก</span>
+            </div>
+        </div>
+        <div class="glass-panel" style="margin-top: 20px; max-width: 800px; width: 100%;">
+            <h3 style="color: #8E44AD;">รายชื่อผู้ใช้ทั้งหมด</h3>
+            <div id="admin-users-list" style="text-align: left; background: white; padding: 15px; border-radius: 10px; margin-top: 10px; max-height: 200px; overflow-y: auto;"></div>
+            
+            <h3 style="margin-top: 20px; color: #8E44AD;">อ่านบันทึกทั้งหมด</h3>
+            <div id="admin-feed-container" style="text-align: left; margin-top: 10px; max-height: 500px; overflow-y: auto; padding: 10px;"></div>
+        </div>
+    </div>
+
+    <div id="modal-write" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="color: var(--primary-dark); margin-bottom: 15px; font-family: 'Mali';">📓 เขียนบันทึกใหม่</h2>
+            
+            <textarea id="entry-text" rows="4" placeholder="เล่าเรื่องราวความทรงจำของคุณ..."></textarea>
+            
+            <div style="margin: 10px 0; background: #fff; padding: 10px; border-radius: 10px; border: 1px solid #ccc;">
+                <label style="font-size: 14px; font-weight: bold;">🖼️ แนบรูปภาพ:</label>
+                <input type="file" id="entry-image" accept="image/*" style="border: none; padding: 5px 0; margin: 0;">
+            </div>
+
+            <div style="margin-top: 15px;">
+                <label style="font-size: 14px; font-weight: bold; display: block; margin-bottom: 5px;">🎨 กระดานวาดรูป (Tools & 20 Shapes):</label>
+                <div class="toolbar">
+                    <select id="draw-tool">
+                        <option value="pen">✏️ ปากกา</option>
+                        <option value="highlight">🖍️ ไฮไลต์</option>
+                        <option value="spray">💨 สเปรย์</option>
+                        <option value="eraser">✅ ยางลบ</option>
+                        <optgroup label="รูปทรงพื้นฐาน">
+                            <option value="line">➖ เส้นตรง</option>
+                            <option value="dash">┉ เส้นประ</option>
+                            <option value="curve">〰️ เส้นโค้ง</option>
+                            <option value="wave">🌊 รูปคลื่น</option>
+                            <option value="rect">⬛ สี่เหลี่ยม</option>
+                            <option value="circle">⭕ วงกลม</option>
+                            <option value="ellipse">🥔 วงรี</option>
+                            <option value="triangle">🔺 สามเหลี่ยม</option>
+                        </optgroup>
+                        <optgroup label="รูปทรงเรขาคณิต">
+                            <option value="pentagon">⬠ ห้าเหลี่ยม</option>
+                            <option value="hexagon">⬡ หกเหลี่ยม</option>
+                            <option value="diamond">♦️ เพชร</option>
+                        </optgroup>
+                        <optgroup label="สัญลักษณ์ & อื่นๆ">
+                            <option value="arrow">➡️ ลูกศร</option>
+                            <option value="star">⭐ ดาว</option>
+                            <option value="heart">❤️ หัวใจ</option>
+                            <option value="cloud">☁️ เมฆ</option>
+                            <option value="sun">☀️ ดวงอาทิตย์</option>
+                            <option value="moon">🌙 ดวงจันทร์</option>
+                            <option value="speech">💬 ฟองคำพูด</option>
+                            <option value="check">✔️ เครื่องหมายถูก</option>
+                            <option value="textbox">🔤 กล่องข้อความ</option>
+                        </optgroup>
+                    </select>
+                    <input type="color" id="draw-color" value="#1976D2" title="เลือกสี">
+                    <input type="range" id="draw-size" min="1" max="20" value="3" title="ขนาดเส้น">
+                    <button onclick="canvasApp.clearCanvas()" style="padding: 6px 12px; font-size: 12px; background: #E74C3C;">ลบกระดาน</button>
+                </div>
+                <canvas id="drawing-board" width="800" height="400"></canvas>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end;">
+                <button onclick="app.closeWriteModal()" style="background: #95A5A6;">ยกเลิก</button>
+                <button onclick="app.saveEntry()" style="font-weight: bold;">💾 บันทึกความทรงจำ</button>
+            </div>
+            <input type="hidden" id="entry-edit-id" value="">
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ☁️ ระบบ Cloud Sync & Database Adapter (จำลอง)
+         * - โค้ดส่วนนี้เขียนเป็น API Adapter เพื่อรองรับการ Sync ข้ามอุปกรณ์
+         * - การทำงานจริงใช้ LocalStorage + Storage Event เพื่อให้ Sync แบบ Cross-tab ได้ทันที
+         * - หากต้องการใช้จริง (Firebase/API) สามารถเปลี่ยนเนื้อหาใน load/save ได้เลย
+         */
+        const DB_KEY_USERS = "anas_cloud_users";
+        const DB_KEY_ENTRIES = "anas_cloud_entries";
+
+        const cloudDB = {
+            async load(key) {
+                return new Promise(resolve => {
+                    const data = localStorage.getItem(key);
+                    resolve(data ? JSON.parse(data) : null);
+                });
+            },
+            async save(key, data) {
+                return new Promise(resolve => {
+                    localStorage.setItem(key, JSON.stringify(data));
+                    // Trigger custom event for cross-tab sync simulation
+                    window.dispatchEvent(new Event('storage')); 
+                    resolve(true);
+                });
+            }
+        };
+
+        // ❓ Quiz Data (บังคับทำทีละข้อ, อีโมจิทุกตัวเลือก)
+        const quizData = [
+            { q: "ทะเล 🌊 / ภูเขา ⛰️ / ทั้งสอง 🌊⛰️", options: ["ทะเล 🌊", "ภูเขา ⛰️", "ทั้งสอง 🌊⛰️"], ans: "ทั้งสอง 🌊⛰️" },
+            { q: "อยู่บ้าน 🏠 / ไปเที่ยว 🚗", options: ["อยู่บ้าน 🏠", "ไปเที่ยว 🚗"], ans: "ไปเที่ยว 🚗" },
+            { q: "โกโก้ 🍫 / ชาไทย 🧋 / ชาเขียว 🍵", options: ["โกโก้ 🍫", "ชาไทย 🧋", "ชาเขียว 🍵"], ans: "โกโก้ 🍫" },
+            { q: "ชาบู 🍲 / ปิ้งย่าง 🔥", options: ["ชาบู 🍲", "ปิ้งย่าง 🔥"], ans: "ปิ้งย่าง 🔥" },
+            { q: "กินผัก 🥦 / แพ้ผัก 🚫🥬", options: ["กินผัก 🥦", "แพ้ผัก 🚫🥬"], ans: "แพ้ผัก 🚫🥬" },
+            { q: "ENFP 🌈 / ENFJ 💡", options: ["ENFP 🌈", "ENFJ 💡"], ans: "ENFJ 💡" },
+            { q: "ดอกเดซี่ 🌼 / ดอกทานตะวัน 🌻", options: ["ดอกเดซี่ 🌼", "ดอกทานตะวัน 🌻"], ans: "ดอกทานตะวัน 🌻" },
+            { q: "ตีแบด 🏸 / ฟุตบอล ⚽", options: ["ตีแบด 🏸", "ฟุตบอล ⚽"], ans: "ตีแบด 🏸" },
+            { q: "กลางวัน ☀️ / กลางคืน 🌙", options: ["กลางวัน ☀️", "กลางคืน 🌙"], ans: "กลางคืน 🌙" },
+            { q: "คำพูด 🗣️ / การกระทำ 🤝", options: ["คำพูด 🗣️", "การกระทำ 🤝"], ans: "การกระทำ 🤝" }
+        ];
+
+        // 🚀 Application Core
+        const app = {
+            currentUser: null,
+            users: [], 
+            entries: [], 
+            isAdmin: false,
+            currentQuizIndex: 0,
+            tempQuizScore: 0,
+            selectedQuizAnswer: null,
+
+            async init() {
+                this.users = await cloudDB.load(DB_KEY_USERS) || [];
+                this.entries = await cloudDB.load(DB_KEY_ENTRIES) || [];
+                
+                // Auto Login
+                const savedUser = localStorage.getItem("anas_logged_in_user");
+                if (savedUser) {
+                    this.currentUser = savedUser;
+                    this.showScreen('screen-main');
+                    this.renderFeed();
+                } else {
+                    this.showScreen('screen-landing');
+                }
+
+                // Listen for cross-tab sync
+                window.addEventListener('storage', async () => {
+                    this.users = await cloudDB.load(DB_KEY_USERS) || [];
+                    this.entries = await cloudDB.load(DB_KEY_ENTRIES) || [];
+                    if(this.currentUser) this.renderFeed();
+                });
+                
+                canvasApp.init();
+            },
+
+            showScreen(id) {
+                document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+                document.getElementById(id).classList.add('active');
+            },
+
+            async login(isReturning) {
+                const usernameInput = document.getElementById('login-username').value.trim();
+                if (!usernameInput) { alert("กรุณากรอกชื่อผู้ใช้"); return; }
+                
+                const existingUser = this.users.find(u => u.username.toLowerCase() === usernameInput.toLowerCase());
+                
+                if (isReturning) {
+                    if (existingUser) {
+                        this.currentUser = existingUser.username;
+                        localStorage.setItem("anas_logged_in_user", this.currentUser);
+                        this.showScreen('screen-main');
+                        this.renderFeed();
+                    } else {
+                        alert("ไม่พบชื่อผู้ใช้นี้ กรุณาสร้างผู้ใช้ใหม่");
+                    }
+                } else {
+                    // Registration
+                    if (existingUser) {
+                        alert("ชื่อนี้มีคนใช้แล้ว กรุณาใช้ชื่ออื่น");
+                    } else {
+                        // เริ่มทำ Quiz
+                        this.currentUser = usernameInput;
+                        this.currentQuizIndex = 0;
+                        this.tempQuizScore = 0;
+                        this.renderQuiz();
+                        this.showScreen('screen-quiz');
+                    }
+                }
+            },
+
+            logout() {
+                this.currentUser = null;
+                this.isAdmin = false;
+                localStorage.removeItem("anas_logged_in_user");
+                document.getElementById('login-username').value = "";
+                this.showScreen('screen-landing');
+            },
+
+            // --- Quiz Logic ---
+            renderQuiz() {
+                const qData = quizData[this.currentQuizIndex];
+                document.getElementById('quiz-question').innerText = qData.q;
+                document.getElementById('quiz-current-num').innerText = this.currentQuizIndex + 1;
+                document.getElementById('btn-quiz-confirm').style.display = "none";
+                this.selectedQuizAnswer = null;
+
+                const optsContainer = document.getElementById('quiz-options-container');
+                optsContainer.innerHTML = "";
+                
+                qData.options.forEach(opt => {
+                    const div = document.createElement('div');
+                    div.className = "quiz-option";
+                    div.innerText = opt;
+                    div.onclick = () => {
+                        document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+                        div.classList.add('selected');
+                        this.selectedQuizAnswer = opt;
+                        document.getElementById('btn-quiz-confirm').style.display = "block";
+                    };
+                    optsContainer.appendChild(div);
+                });
+            },
+
+            async confirmQuiz() {
+                if (!this.selectedQuizAnswer) return;
+                
+                if (this.selectedQuizAnswer === quizData[this.currentQuizIndex].ans) {
+                    this.tempQuizScore++;
+                }
+
+                this.currentQuizIndex++;
+                if (this.currentQuizIndex < quizData.length) {
+                    this.renderQuiz();
+                } else {
+                    alert(`ทำแบบทดสอบเสร็จสิ้น! คุณได้คะแนน: ${this.tempQuizScore} / 10\nยินดีต้อนรับสู่โลกแห่งความทรงจำ 💙`);
+                    this.users.push({ username: this.currentUser, score: this.tempQuizScore });
+                    await cloudDB.save(DB_KEY_USERS, this.users);
+                    localStorage.setItem("anas_logged_in_user", this.currentUser);
+                    this.showScreen('screen-main');
+                    this.renderFeed();
+                }
+            },
+
+            // --- Feed Logic ---
+            renderFeed(containerId = 'feed-container', forAdmin = false) {
+                const container = document.getElementById(containerId);
+                container.innerHTML = "";
+
+                if (this.entries.length === 0) {
+                    container.innerHTML = "<p style='text-align:center; color:#7f8c8d; font-size: 18px;'>ยังไม่มีบันทึก กด + บันทึก เพื่อเริ่มต้น!</p>";
+                    return;
+                }
+
+                // เรียงจากใหม่ไปเก่า
+                const sortedEntries = [...this.entries].reverse();
+
+                sortedEntries.forEach(entry => {
+                    const isOwner = entry.author === this.currentUser;
+                    const canRead = isOwner || this.isAdmin || forAdmin;
+
+                    const card = document.createElement('div');
+                    card.className = "entry-card";
+
+                    if (!canRead) {
+                        // 🔒 กฎ Privacy: คนอื่นอ่านไม่ได้
+                        card.innerHTML = `
+                            <div class="entry-header">
+                                <span class="entry-author">👤 ${entry.author} เขียนบันทึก</span>
+                                <span>${entry.date}</span>
+                            </div>
+                            <div class="entry-locked">
+                                🔒 บันทึกนี้เห็นได้เฉพาะเจ้าของและผู้ดูแลระบบ
+                            </div>
+                        `;
+                    } else {
+                        // ✅ เจ้าของหรือ Admin อ่านได้
+                        let imgHtml = entry.imageData ? `<img src="${entry.imageData}" alt="Image">` : '';
+                        let drawHtml = entry.drawingData ? `<img src="${entry.drawingData}" alt="Drawing">` : '';
+                        
+                        let actionsHtml = '';
+                        if (isOwner || this.isAdmin || forAdmin) {
+                            actionsHtml = `<div class="entry-actions">
+                                <button class="danger" onclick="app.deleteEntry(${entry.id})" style="padding: 5px 15px; font-size: 14px;">ลบบันทึก</button>
+                            </div>`;
+                        }
+
+                        card.innerHTML = `
+                            <div class="entry-header">
+                                <span class="entry-author" style="color: ${forAdmin ? '#8E44AD' : 'var(--primary-dark)'}">
+                                    👤 ${entry.author} ${forAdmin && !isOwner ? '(Admin View)' : ''}
+                                </span>
+                                <span>${entry.date}</span>
+                            </div>
+                            <div class="entry-content">
+                                <p style="white-space: pre-wrap; font-size: 16px; line-height: 1.5;">${entry.text}</p>
+                                ${imgHtml}
+                                ${drawHtml}
+                            </div>
+                            ${actionsHtml}
+                        `;
+                    }
+                    container.appendChild(card);
+                });
+            },
+
+            openWriteModal() {
+                document.getElementById('modal-write').classList.add('active');
+                document.getElementById('entry-text').value = "";
+                document.getElementById('entry-image').value = "";
+                canvasApp.clearCanvas();
+            },
+
+            closeWriteModal() {
+                document.getElementById('modal-write').classList.remove('active');
+            },
+
+            async deleteEntry(id) {
+                if (confirm("คุณแน่ใจหรือไม่ว่าต้องการลบบันทึกนี้?")) {
+                    this.entries = this.entries.filter(e => e.id !== id);
+                    await cloudDB.save(DB_KEY_ENTRIES, this.entries);
+                    this.renderFeed();
+                    if(this.isAdmin) this.renderAdminDashboard();
+                }
+            },
+
+            async saveEntry() {
+                const text = document.getElementById('entry-text').value.trim();
+                const imageInput = document.getElementById('entry-image');
+                const canvas = document.getElementById('drawing-board');
+
+                if (!text && !imageInput.files[0] && canvasApp.isBlank()) {
+                    alert("กรุณาพิมพ์ข้อความ, แนบรูป, หรือวาดรูปอย่างน้อย 1 อย่างครับ");
+                    return;
+                }
+
+                let imageData = null;
+                if (imageInput.files && imageInput.files[0]) {
+                    imageData = await this.toBase64(imageInput.files[0]);
+                }
+
+                let drawingData = null;
+                if (!canvasApp.isBlank()) {
+                    drawingData = canvas.toDataURL("image/png");
+                }
+
+                const newEntry = {
+                    id: Date.now(),
+                    author: this.currentUser,
+                    text: text,
+                    imageData: imageData,
+                    drawingData: drawingData,
+                    date: new Date().toLocaleString('th-TH')
+                };
+
+                this.entries.push(newEntry);
+                await cloudDB.save(DB_KEY_ENTRIES, this.entries);
+                this.closeWriteModal();
+                this.renderFeed();
+            },
+
+            toBase64(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = error => reject(error);
+                });
+            },
+
+            // --- Profile ---
+            showProfile() {
+                const userObj = this.users.find(u => u.username === this.currentUser);
+                document.getElementById('profile-name').innerText = `👤 ${this.currentUser}`;
+                document.getElementById('profile-score').innerText = userObj ? userObj.score : 0;
+                this.showScreen('screen-profile');
+            },
+
+            async editUsername() {
+                const newName = prompt("กรอกชื่อผู้ใช้ใหม่ของคุณ:");
+                if (newName && newName.trim() !== "") {
+                    if (this.users.find(u => u.username.toLowerCase() === newName.trim().toLowerCase())) {
+                        alert("ชื่อนี้มีคนใช้แล้วครับ"); return;
+                    }
+                    
+                    const userObj = this.users.find(u => u.username === this.currentUser);
+                    if (userObj) userObj.username = newName.trim();
+                    
+                    this.entries.forEach(e => { if(e.author === this.currentUser) e.author = newName.trim(); });
+                    this.currentUser = newName.trim();
+                    localStorage.setItem("anas_logged_in_user", this.currentUser);
+                    await cloudDB.save(DB_KEY_USERS, this.users);
+                    await cloudDB.save(DB_KEY_ENTRIES, this.entries);
+                    
+                    this.showProfile();
+                    alert("เปลี่ยนชื่อสำเร็จ!");
+                }
+            },
+
+            async deleteAccount() {
+                if (confirm("⚠️ ลบบัญชีแล้วข้อมูลจะหายไปทั้งหมด แน่ใจหรือไม่?")) {
+                    this.users = this.users.filter(u => u.username !== this.currentUser);
+                    this.entries = this.entries.filter(e => e.author !== this.currentUser);
+                    await cloudDB.save(DB_KEY_USERS, this.users);
+                    await cloudDB.save(DB_KEY_ENTRIES, this.entries);
+                    this.logout();
+                }
+            },
+
+            // --- Admin System ---
+            showAdminLogin() {
+                const pass = prompt("กรุณาใส่รหัสผ่านผู้ดูแลระบบ:");
+                if (pass === "987654321qew") {
+                    this.isAdmin = true;
+                    this.showScreen('screen-admin');
+                    this.renderAdminDashboard();
+                } else {
+                    if(pass !== null) alert("รหัสผ่านไม่ถูกต้อง");
+                }
+            },
+
+            renderAdminDashboard() {
+                const userContainer = document.getElementById('admin-users-list');
+                userContainer.innerHTML = this.users.map(u => 
+                    `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding:8px 0;">
+                        <span>👤 <strong>${u.username}</strong> (Quiz: ${u.score}/10)</span>
+                        <button class="danger" onclick="app.adminDeleteUser('${u.username}')" style="padding:4px 10px; font-size:12px;">ลบผู้ใช้</button>
+                    </div>`
+                ).join("");
+                this.renderFeed('admin-feed-container', true);
+            },
+
+            async adminDeleteUser(username) {
+                if(confirm(`ยืนยันการลบผู้ใช้ "${username}" และบันทึกทั้งหมดของเขา?`)) {
+                    this.users = this.users.filter(u => u.username !== username);
+                    this.entries = this.entries.filter(e => e.author !== username);
+                    await cloudDB.save(DB_KEY_USERS, this.users);
+                    await cloudDB.save(DB_KEY_ENTRIES, this.entries);
+                    this.renderAdminDashboard();
+                }
+            }
+        };
+
+        // ✏️ Canvas & Drawing Engine (~20 Shapes + Tools)
+        const canvasApp = {
+            canvas: null, ctx: null,
+            isDrawing: false, startX: 0, startY: 0, snapshot: null,
+
+            init() {
+                this.canvas = document.getElementById('drawing-board');
+                this.ctx = this.canvas.getContext('2d');
+                this.clearCanvas();
+
+                // Events
+                const getPos = (e) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    const scaleX = this.canvas.width / rect.width;
+                    const scaleY = this.canvas.height / rect.height;
+                    const ev = e.touches ? e.touches[0] : e;
+                    return { x: (ev.clientX - rect.left) * scaleX, y: (ev.clientY - rect.top) * scaleY };
+                };
+
+                const start = (e) => {
+                    this.isDrawing = true;
+                    const pos = getPos(e);
+                    this.startX = pos.x; this.startY = pos.y;
+                    this.snapshot = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(this.startX, this.startY);
+                };
+
+                const draw = (e) => {
+                    if (!this.isDrawing) return;
+                    e.preventDefault();
+                    const pos = getPos(e);
+                    const tool = document.getElementById('draw-tool').value;
+                    const color = document.getElementById('draw-color').value;
+                    const size = document.getElementById('draw-size').value;
+
+                    // Setup brush
+                    this.ctx.lineWidth = size;
+                    this.ctx.lineCap = "round";
+                    this.ctx.lineJoin = "round";
+                    this.ctx.strokeStyle = color;
+                    this.ctx.fillStyle = color;
+                    this.ctx.globalAlpha = 1.0;
+                    this.ctx.globalCompositeOperation = "source-over";
+
+                    if (tool === "pen") {
+                        this.ctx.lineTo(pos.x, pos.y);
+                        this.ctx.stroke();
+                        this.snapshot = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height); // save continuous state
+                        return;
+                    } else if (tool === "eraser") {
+                        this.ctx.globalCompositeOperation = "destination-out";
+                        this.ctx.lineWidth = size * 2; // ยางลบใหญ่หน่อย
+                        this.ctx.lineTo(pos.x, pos.y);
+                        this.ctx.stroke();
+                        this.snapshot = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+                        return;
+                    } else if (tool === "spray") {
+                        for (let i = 0; i < 10; i++) {
+                            const offsetX = (Math.random() - 0.5) * (size * 5);
+                            const offsetY = (Math.random() - 0.5) * (size * 5);
+                            this.ctx.fillRect(pos.x + offsetX, pos.y + offsetY, 1, 1);
+                        }
+                        this.snapshot = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+                        return;
+                    } else if (tool === "highlight") {
+                        this.ctx.globalAlpha = 0.3;
+                        this.ctx.lineWidth = size * 3;
+                        this.ctx.lineTo(pos.x, pos.y);
+                        this.ctx.stroke();
+                        this.snapshot = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+                        return;
+                    }
+
+                    // For shapes, restore snapshot to preview drawing
+                    this.ctx.putImageData(this.snapshot, 0, 0);
+                    this.ctx.beginPath();
+                    
+                    const w = pos.x - this.startX;
+                    const h = pos.y - this.startY;
+
+                    // 🔷 20 Shapes Logic
+                    switch(tool) {
+                        case 'line': 
+                            this.ctx.moveTo(this.startX, this.startY); this.ctx.lineTo(pos.x, pos.y); 
+                            break;
+                        case 'dash': 
+                            this.ctx.setLineDash([10, 10]);
+                            this.ctx.moveTo(this.startX, this.startY); this.ctx.lineTo(pos.x, pos.y);
+                            break;
+                        case 'curve':
+                            this.ctx.moveTo(this.startX, this.startY);
+                            this.ctx.quadraticCurveTo(this.startX, pos.y, pos.x, pos.y);
+                            break;
+                        case 'wave':
+                            this.ctx.moveTo(this.startX, this.startY);
+                            for(let i=0; i<Math.abs(w); i+=10) {
+                                this.ctx.lineTo(this.startX + (w>0?i:-i), this.startY + Math.sin(i*0.1)*20);
+                            }
+                            break;
+                        case 'rect': 
+                            this.ctx.rect(this.startX, this.startY, w, h); 
+                            break;
+                        case 'circle': 
+                            this.ctx.arc(this.startX, this.startY, Math.abs(Math.max(w, h)), 0, 2*Math.PI); 
+                            break;
+                        case 'ellipse':
+                            this.ctx.ellipse(this.startX + w/2, this.startY + h/2, Math.abs(w/2), Math.abs(h/2), 0, 0, 2*Math.PI);
+                            break;
+                        case 'triangle': 
+                            this.ctx.moveTo(this.startX + w/2, this.startY); 
+                            this.ctx.lineTo(pos.x, pos.y); 
+                            this.ctx.lineTo(this.startX, pos.y); 
+                            this.ctx.closePath(); 
+                            break;
+                        case 'pentagon':
+                            this.drawPolygon(this.startX + w/2, this.startY + h/2, Math.abs(w), 5);
+                            break;
+                        case 'hexagon':
+                            this.drawPolygon(this.startX + w/2, this.startY + h/2, Math.abs(w), 6);
+                            break;
+                        case 'diamond':
+                            this.ctx.moveTo(this.startX + w/2, this.startY);
+                            this.ctx.lineTo(pos.x, this.startY + h/2);
+                            this.ctx.lineTo(this.startX + w/2, pos.y);
+                            this.ctx.lineTo(this.startX, this.startY + h/2);
+                            this.ctx.closePath();
+                            break;
+                        case 'arrow':
+                            const headlen = 15; const angle = Math.atan2(h, w);
+                            this.ctx.moveTo(this.startX, this.startY); this.ctx.lineTo(pos.x, pos.y);
+                            this.ctx.lineTo(pos.x - headlen * Math.cos(angle - Math.PI / 6), pos.y - headlen * Math.sin(angle - Math.PI / 6));
+                            this.ctx.moveTo(pos.x, pos.y);
+                            this.ctx.lineTo(pos.x - headlen * Math.cos(angle + Math.PI / 6), pos.y - headlen * Math.sin(angle + Math.PI / 6));
+                            break;
+                        case 'star':
+                            this.drawStar(this.startX + w/2, this.startY + h/2, 5, Math.abs(w), Math.abs(w/2));
+                            break;
+                        case 'heart':
+                            const topCurveHeight = h * 0.3;
+                            this.ctx.moveTo(this.startX, this.startY + topCurveHeight);
+                            this.ctx.bezierCurveTo(this.startX, this.startY, this.startX - w / 2, this.startY, this.startX - w / 2, this.startY + topCurveHeight);
+                            this.ctx.bezierCurveTo(this.startX - w / 2, this.startY + (h + topCurveHeight) / 2, this.startX, this.startY + (h + topCurveHeight) / 2, this.startX, this.startY + h);
+                            this.ctx.bezierCurveTo(this.startX, this.startY + (h + topCurveHeight) / 2, this.startX + w / 2, this.startY + (h + topCurveHeight) / 2, this.startX + w / 2, this.startY + topCurveHeight);
+                            this.ctx.bezierCurveTo(this.startX + w / 2, this.startY, this.startX, this.startY, this.startX, this.startY + topCurveHeight);
+                            this.ctx.closePath();
+                            break;
+                        case 'cloud':
+                            this.ctx.moveTo(this.startX, this.startY);
+                            this.ctx.bezierCurveTo(this.startX - 40, this.startY + 20, this.startX - 40, this.startY + 70, this.startX + 60, this.startY + 70);
+                            this.ctx.bezierCurveTo(this.startX + 80, this.startY + 100, this.startX + 150, this.startY + 100, this.startX + 170, this.startY + 70);
+                            this.ctx.bezierCurveTo(this.startX + 250, this.startY + 70, this.startX + 250, this.startY + 40, this.startX + 220, this.startY + 20);
+                            this.ctx.bezierCurveTo(this.startX + 260, this.startY - 40, this.startX + 200, this.startY - 50, this.startX + 170, this.startY - 30);
+                            this.ctx.bezierCurveTo(this.startX + 150, this.startY - 75, this.startX + 80, this.startY - 60, this.startX + 80, this.startY - 30);
+                            this.ctx.bezierCurveTo(this.startX + 30, this.startY - 75, this.startX - 20, this.startY - 60, this.startX, this.startY);
+                            // Scale down roughly
+                            break;
+                        case 'sun':
+                            this.ctx.arc(this.startX, this.startY, Math.abs(w/2), 0, 2*Math.PI);
+                            for(let i=0; i<8; i++){
+                                const a = (i*Math.PI)/4;
+                                this.ctx.moveTo(this.startX + Math.cos(a)*Math.abs(w/2)*1.2, this.startY + Math.sin(a)*Math.abs(w/2)*1.2);
+                                this.ctx.lineTo(this.startX + Math.cos(a)*Math.abs(w/2)*1.8, this.startY + Math.sin(a)*Math.abs(w/2)*1.8);
+                            }
+                            break;
+                        case 'moon':
+                            this.ctx.arc(this.startX, this.startY, Math.abs(w), 0.5*Math.PI, 1.5*Math.PI);
+                            this.ctx.quadraticCurveTo(this.startX + w*0.8, this.startY, this.startX, this.startY + Math.abs(w));
+                            break;
+                        case 'speech':
+                            this.ctx.roundRect(this.startX, this.startY, w, h*0.8, 20);
+                            this.ctx.moveTo(this.startX + 20, this.startY + h*0.8);
+                            this.ctx.lineTo(this.startX + 20, pos.y);
+                            this.ctx.lineTo(this.startX + 40, this.startY + h*0.8);
+                            break;
+                        case 'check':
+                            this.ctx.moveTo(this.startX, this.startY + h/2);
+                            this.ctx.lineTo(this.startX + w/3, pos.y);
+                            this.ctx.lineTo(pos.x, this.startY);
+                            break;
+                        case 'textbox':
+                            this.ctx.rect(this.startX, this.startY, w, h);
+                            this.ctx.font = "20px Prompt";
+                            this.ctx.fillText("ข้อความ...", this.startX + 10, this.startY + 30);
+                            break;
+                    }
+
+                    this.ctx.stroke();
+                    this.ctx.setLineDash([]); // Reset dash
+                };
+
+                const stop = () => { this.isDrawing = false; };
+
+                this.canvas.addEventListener('mousedown', start); this.canvas.addEventListener('mousemove', draw);
+                this.canvas.addEventListener('mouseup', stop); this.canvas.addEventListener('mouseout', stop);
+                this.canvas.addEventListener('touchstart', start, {passive: false}); this.canvas.addEventListener('touchmove', draw, {passive: false});
+                this.canvas.addEventListener('touchend', stop);
+            },
+
+            drawPolygon(x, y, radius, sides) {
+                this.ctx.moveTo(x + radius * Math.cos(0), y + radius * Math.sin(0));
+                for (let i = 1; i <= sides; i++) {
+                    this.ctx.lineTo(x + radius * Math.cos(i * 2 * Math.PI / sides), y + radius * Math.sin(i * 2 * Math.PI / sides));
+                }
+            },
+            drawStar(cx, cy, spikes, outerRadius, innerRadius) {
+                let rot = Math.PI / 2 * 3; let x = cx, y = cy; let step = Math.PI / spikes;
+                this.ctx.moveTo(cx, cy - outerRadius);
+                for (i = 0; i < spikes; i++) {
+                    x = cx + Math.cos(rot) * outerRadius; y = cy + Math.sin(rot) * outerRadius; this.ctx.lineTo(x, y); rot += step;
+                    x = cx + Math.cos(rot) * innerRadius; y = cy + Math.sin(rot) * innerRadius; this.ctx.lineTo(x, y); rot += step;
+                }
+                this.ctx.lineTo(cx, cy - outerRadius); this.ctx.closePath();
+            },
+
+            clearCanvas() {
+                this.ctx.fillStyle = "white";
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+            },
+
+            isBlank() {
+                const pixelBuffer = new Uint32Array(this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height).data.buffer);
+                return !pixelBuffer.some(color => color !== 0xFFFFFFFF && color !== 0x00000000);
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
